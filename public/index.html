@@ -40,6 +40,7 @@
       border-radius: 20px;
       padding: 36px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      margin-top: 16px;
     }
     .header { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
     .logo {
@@ -60,4 +61,20 @@
     }
     h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
     .org { color: var(--pi-gold-light); font-size: 13.5px; margin-top: 2px; opacity: 0.9; }
-    h2 { font-size: 16px; font-weight: 600; color
+    h2 {
+      font-size: 16px; font-weight: 600; color: var(--pi-gold-light);
+      margin: 24px 0 10px; border-bottom: 1px solid var(--border-glass); padding-bottom: 6px;
+    }
+    p { font-size: 14.5px; line-height: 1.7; color: var(--text-muted); margin-bottom: 12px; }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .info-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px; padding: 14px;
+    }
+    .info-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .info-value { font-size: 15px; font-weight: 600; color: var(--text-main); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px
