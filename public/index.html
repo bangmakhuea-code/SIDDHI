@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siddhi (SDH) Token | Siddhi (SDH) Community</title>
-  <meta name="description" content="เหรียญ Siddhi (SDH) ทดสอบบน Pi Testnet โครงการโทเคนชุมชนบนระบบนิเวศ Pi Network สื่อถึงสติปัญญาและความสำเร็จอันมั่นคง (Wisdom • Success) พร้อมข้อมูลการออกแบบเหรียญและสเปก 3D PBR" />
+  <meta name="description" content="เหรียญ Siddhi (SDH) ทดสอบบน Pi Testnet โครงการโทเคนชุมชนบนระบบนิเวศ Pi Network สื่อถึงสติปัญญาและความสำเร็จอันมั่นคง (Wisdom • Success)" />
   <meta property="og:title" content="Siddhi (SDH) Token | Pi Network Ecosystem" />
   <meta property="og:description" content="โทเคนชุมชน Siddhi (SDH) บน Pi Testnet สื่อถึงสติปัญญาและความสำเร็จอันมั่นคง (Wisdom • Success)" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/bangmakhuea-code/SIDDHI/refs/heads/main/public/logo.jpg" />
-  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/bangmakhuea-code/SIDDHI/refs/heads/main/public/logo.jpg" />
+  <meta property="og:image" content="https://siddhi-jet.vercel.app/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -48,7 +48,7 @@
       background: linear-gradient(135deg, var(--pi-purple), var(--pi-gold));
       border: 2px solid var(--pi-gold-light);
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700; letter-spacing: 0.5px; color: var(--pi-gold-light);
+      font-size: 20px; font-weight: 700; color: var(--pi-gold-light);
       flex-shrink: 0; overflow: hidden;
       box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
     }
@@ -76,5 +76,81 @@
       border-radius: 12px; padding: 14px;
     }
     .info-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-    .info-value { font-size: 15px; font-weight: 600; color: var(--text-main); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px
+    .info-value { font-size: 14.5px; font-weight: 600; color: var(--text-main); word-break: break-all; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 20px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pi-gold), #b88a1e);
+      color: #0e0618;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-outline {
+      border: 1px solid var(--border-glass); color: var(--pi-gold-light);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.12); }
+    .footer {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-glass);
+      font-size: 12.5px; color: var(--text-muted); text-align: center;
+    }
+    @media (max-width: 540px) {
+      .container { padding: 24px 20px; }
+      .header { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="logo">
+        <img src="/logo.jpg" alt="Siddhi (SDH) Logo" onerror="this.style.display='none'; this.parentElement.textContent='SDH';" />
+      </div>
+      <div>
+        <span class="badge">Pi Testnet Community Token</span>
+        <h1>Siddhi (SDH) Token</h1>
+        <div class="org">Siddhi (SDH) Community • Wisdom • Success</div>
+      </div>
+    </div>
+
+    <h2>เกี่ยวกับโครงการ (About)</h2>
+    <p>
+      เหรียญ <strong>Siddhi (SDH)</strong> เป็นโทเคนชุมชนสำหรับทดสอบบน <strong>Pi Testnet</strong>
+      ภายใต้ระบบนิเวศ Pi Network สื่อถึงสติปัญญาและความสำเร็จอันมั่นคง (Wisdom • Success)
+      โดดเด่นด้วยสัญลักษณ์ดอกบัวผสานอักษรโอม (ॐ) และลวดลายเรขาคณิตศักดิ์สิทธิ์บนพื้นสีม่วงเข้มตัดลายนูนสีทองเงา
+    </p>
+
+    <h2>ข้อมูลโทเคน (Token Specifications)</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="info-label">ชื่อเหรียญ (Token Name)</div>
+        <div class="info-value">Siddhi (SDH)</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">เครือข่าย (Network)</div>
+        <div class="info-value">Pi Testnet</div>
+      </div>
+      <div class="info-box" style="grid-column: 1 / -1;">
+        <div class="info-label">Issuer Address</div>
+        <div class="info-value">GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/.well-known/pi.toml" target="_blank" rel="noopener">
+        ตรวจสอบไฟล์ pi.toml
+      </a>
+      <a class="btn btn-outline" href="https://github.com/bangmakhuea-code/SIDDHI" target="_blank" rel="noopener">
+        ดูโค้ดบน GitHub
+      </a>
+    </div>
+
+    <div class="footer">
+      © 2026 Siddhi (SDH) Community • เหรียญทดสอบบน Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน
+    </div>
+  </main>
+</body>
+</html>
