@@ -7,8 +7,8 @@ ACCOUNTS=[
 
 [DOCUMENTATION]
 ORG_NAME="Siddhi (SDH) Community"
-ORG_URL="https://siddsi.vercel.app"
-ORG_LOGO="https://siddsi.vercel.app/Siddhi.jpeg"
+ORG_URL="https://siddhi-jet.vercel.app"
+ORG_LOGO="https://siddhi-jet.vercel.app/logo.jpg"
 ORG_DESCRIPTION="โครงการโทเคนชุมชน Siddhi (SDH) บนระบบนิเวศ Pi Network สื่อถึงสติปัญญาและความสำเร็จอันมั่นคง (Wisdom • Success) เชื่อมโยงแนวคิดมงคลเข้ากับเทคโนโลยี Web3 และระบบนิเวศดิจิทัล"
 
 [[CURRENCIES]]
@@ -18,5 +18,5 @@ display_decimals=2
 name="Siddhi"
 desc="เหรียญ Siddhi (SDH) โทเคนชุมชนทดสอบบน Pi Testnet สื่อถึงสติปัญญาและความสำเร็จอันมั่นคง (Wisdom • Success) โดดเด่นด้วยสัญลักษณ์ดอกบัวผสานอักษรโอม (ॐ) และลวดลายเรขาคณิตศักดิ์สิทธิ์บนพื้นสีม่วงเข้มตัดลายนูนสีทองเงา"
 conditions="เหรียญทดสอบสำหรับใช้งานในระบบนิเวศ Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน"
-image="https://siddsi.vercel.app/Siddhi.jpeg"
+image="https://siddhi-jet.vercel.app/logo.jpg"
 is_asset_anchored=false
