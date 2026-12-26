@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/.well-known/pi.toml",
+      "source": "/.well-known/(.*)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
