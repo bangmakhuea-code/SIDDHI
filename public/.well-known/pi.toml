@@ -14,10 +14,10 @@ ORG_DESCRIPTION="เมื่อศรัทธาโบราณพบโลก
 [[CURRENCIES]]
 code="SDH"
 issuer="GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF"
-status="test"
+status="live"
 display_decimals=2
 name="Siddhi"
 desc="โอม ศรี คเณศายะ นะมะ ตำนานเล่าว่าพระแม่ปารวตีทรงปั้นโอรสจากผงขมิ้นชโลมพระวรกาย ผู้ได้เศียรช้างจากพระศิวะและเป็นใหญ่เหนือหมู่คณะ ทรงหักงาจารมหาภารตะ ทรงมีหนูมุสิกะเป็นพาหนะ Siddhi (SDH) ถ่ายทอดมหาตำนานนี้สู่เหรียญแห่งศรัทธา องค์พระพิฆเนศสีทองอร่าม อักษรโอม (ॐ) และยันตราเรขาคณิตบนพื้นม่วงราตรี ถือไว้เป็นเครื่องเตือนใจว่า ทุกอุปสรรคคือประตูสู่ปัญญา"
-conditions="Pi Testnet "
+conditions="Pi Testnet"
 image="https://siddhi-jet.vercel.app/logo.jpg"
 is_asset_anchored=false
