@@ -3,83 +3,265 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siddhi (SDH) Token | ศรัทธาองค์พระพิฆเนศ</title>
-  <meta name="description" content="Siddhi (SDH) โทเคนชุมชนทดสอบบน Pi Testnet สืบสานตำนานและความเชื่อแห่งองค์พระพิฆเนศ เทพแห่งปัญญาและความสำเร็จ" />
-  <meta property="og:title" content="Siddhi (SDH) Token | ศรัทธาองค์พระพิฆเนศ" />
-  <meta property="og:description" content="เมื่อศรัทธาโบราณพบโลกดิจิทัล ปัญญานำทาง ศรัทธานำใจ เพียรพาสู่ชัย" />
+  <title>Siddhi (SDH) Token | Siddhi (SDH) Community</title>
+  <meta name="description" content="เมื่อศรัทธาโบราณพบโลกดิจิทัล ชุมชน Siddhi (SDH) อัญเชิญเรื่องราวแห่งองค์พระพิฆเนศ เจ้าแห่งปัญญาผู้เปิดประตูสู่ความสำเร็จ มาจุดประกายการเรียนรู้บนระบบนิเวศ Pi Network" />
+  <meta property="og:title" content="Siddhi (SDH) Token | Siddhi (SDH) Community" />
+  <meta property="og:description" content="ปัญญานำทาง ศรัทธานำใจ เพียรพาสู่ชัย — โทเคนทดสอบ Siddhi (SDH) บน Pi Testnet" />
+  <meta property="og:url" content="https://siddhi-jet.vercel.app" />
   <meta property="og:image" content="https://siddhi-jet.vercel.app/logo.jpg" />
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0e0618; --purple:#2E1042; --gold:#D4AF37; --gold-light:#F3E5AB; --line:rgba(243,229,171,.18); --text:#F8FAFC; --muted:#B8B0C8; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Prompt',sans-serif; }
-    body { background:radial-gradient(circle at top right,var(--purple),var(--bg) 62%); color:var(--text); min-height:100vh; display:flex; justify-content:center; align-items:flex-start; padding:24px; }
-    .container { max-width:720px; width:100%; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:20px; padding:36px; box-shadow:0 20px 50px rgba(0,0,0,.55); }
-    .header { display:flex; align-items:center; gap:18px; }
-    .logo { width:88px; height:88px; flex-shrink:0; border-radius:50%; overflow:hidden; border:2px solid var(--gold-light); box-shadow:0 0 30px rgba(212,175,55,.55); display:flex; align-items:center; justify-content:center; color:var(--gold-light); font-weight:700; }
-    .logo img { width:100%; height:100%; object-fit:cover; }
-    .badge { display:inline-block; padding:4px 12px; border-radius:99px; font-size:12px; font-weight:600; background:rgba(212,175,55,.15); color:var(--gold-light); border:1px solid rgba(212,175,55,.45); }
-    h1 { font-size:26px; }
-    .org { color:var(--gold-light); font-size:13.5px; }
-    .mantra { text-align:center; margin:26px 0 6px; font-size:21px; font-weight:600; color:var(--gold-light); text-shadow:0 0 18px rgba(212,175,55,.7); }
-    h2 { font-size:17px; color:var(--gold-light); margin:28px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-    p { font-size:14.5px; line-height:1.75; color:var(--muted); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
-    .box { background:rgba(212,175,55,.05); border:1px solid var(--line); border-radius:12px; padding:14px; }
-    .box h3 { font-size:15px; color:var(--gold-light); margin-bottom:4px; }
-    .wide { grid-column:1 / -1; }
-    .value { font-size:14.5px; font-weight:600; word-break:break-all; }
-    blockquote { margin-top:20px; padding:16px; text-align:center; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); color:var(--gold-light); line-height:1.8; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
-    .btn { padding:10px 20px; border-radius:12px; font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--line); color:var(--gold-light); }
-    .btn-primary { background:linear-gradient(135deg,var(--gold),#b88a1e); color:var(--bg); }
-    .footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); text-align:center; }
-    @media (max-width:540px) { body { padding:12px; } .container { padding:24px 18px; } .header { flex-direction:column; text-align:center; } }
+    :root {
+      --bg-dark: #0e0618;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --border-glass: rgba(243, 229, 171, 0.16);
+      --pi-purple: #2E1042;
+      --pi-gold: #D4AF37;
+      --pi-gold-light: #F3E5AB;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, var(--pi-purple), var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .header { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+    .logo {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pi-purple), var(--pi-gold));
+      border: 2px solid var(--pi-gold-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; color: var(--pi-gold-light);
+      flex-shrink: 0; overflow: hidden;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 99px;
+      font-size: 12px; font-weight: 600;
+      background: rgba(212, 175, 55, 0.15); color: var(--pi-gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45); margin-bottom: 6px;
+    }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
+    .org { color: var(--pi-gold-light); font-size: 13.5px; margin-top: 2px; opacity: 0.92; }
+    h2 { font-size: 16px; font-weight: 600; color: var(--pi-gold-light); margin: 28px 0 12px; }
+    .desc { color: var(--text-muted); line-height: 1.75; font-size: 15px; }
+    .statement {
+      margin-top: 22px; padding: 16px 18px; border-left: 3px solid var(--pi-gold);
+      background: rgba(212, 175, 55, 0.07); border-radius: 0 12px 12px 0;
+      font-size: 14.5px; line-height: 1.7; color: #F1F5F9;
+    }
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pillar {
+      background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-glass);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .pillar strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--pi-gold-light); }
+    .pillar span { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .swatch-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #CBD5E1; }
+    .swatch {
+      display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.35); flex-shrink: 0;
+    }
+    ul.goals { list-style: none; }
+    ul.goals li {
+      position: relative; padding: 8px 0 8px 22px; font-size: 14px; line-height: 1.6;
+      color: #CBD5E1; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    ul.goals li:last-child { border-bottom: none; }
+    ul.goals li::before {
+      content: ""; position: absolute; left: 2px; top: 17px;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--pi-gold);
+    }
+    code {
+      font-family: monospace; background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px; border-radius: 4px; color: var(--pi-gold-light); font-size: 13px;
+    }
+    .spec-box {
+      background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass);
+      border-radius: 12px; padding: 18px; margin-bottom: 16px;
+    }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px; gap: 12px;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-label { color: var(--text-muted); flex-shrink: 0; }
+    .spec-val { font-family: monospace; color: #E2E8F0; word-break: break-all; text-align: right; }
+    .notice {
+      font-size: 13px; line-height: 1.6; color: var(--text-muted);
+      border: 1px dashed var(--border-glass); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 24px;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 14px; text-decoration: none; transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pi-gold), var(--pi-gold-light));
+      color: #1A0A26;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-outline {
+      border: 1px solid var(--border-glass); color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn:focus-visible { outline: 2px solid var(--pi-gold-light); outline-offset: 2px; }
+    @media (max-width: 560px) {
+      .container { padding: 24px 20px; }
+      .pillars { grid-template-columns: 1fr; }
+      .spec-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .spec-val { text-align: left; }
+    }
   </style>
 </head>
 <body>
   <main class="container">
-    <header class="header">
+    <div class="header">
       <div class="logo">
-        <img src="/logo.jpg" alt="Siddhi (SDH) Logo" onerror="this.parentElement.textContent='SDH';" />
+        <img src="/logo.jpg" alt="โลโก้เหรียญ Siddhi (SDH)" onerror="this.parentNode.textContent='SDH'">
       </div>
       <div>
-        <span class="badge">Pi Testnet Community Token</span>
-        <h1>Siddhi (SDH) Token</h1>
-        <div class="org">ปัญญานำทาง • ศรัทธานำใจ • เพียรพาสู่ชัย</div>
+        <span class="badge">Pi Testnet Asset</span>
+        <h1>Siddhi (SDH)</h1>
+        <p class="org">Siddhi (SDH) Community &bull; Wisdom &bull; Success</p>
       </div>
-    </header>
-
-    <div class="mantra">🕉️ โอม ศรี คเณศายะ นะมะ</div>
-
-    <h2>มหาศรัทธาแห่งองค์พระพิฆเนศ</h2>
-    <p>เมื่อศรัทธาโบราณพบโลกดิจิทัล <strong>Siddhi (สิทธิ)</strong> ผู้มีความหมายว่า "ความสำเร็จ" อัญเชิญเรื่องราวแห่งองค์พระพิฆเนศ เจ้าแห่งปัญญาผู้ขจัดอุปสรรค มาเป็นดวงประทีปของชุมชนบน <strong>Pi Testnet</strong> โดดเด่นด้วยองค์พิฆเนศสีทองอร่าม อักษรโอม (ॐ) และยันตราศักดิ์สิทธิ์บนพื้นม่วงราตรี</p>
-
-    <h2>🔱 อภินิหารตามตำนานและความเชื่อ</h2>
-    <div class="grid">
-      <div class="box"><h3>🪷 กำเนิดอัศจรรย์</h3><p>ตำนานเล่าว่าพระแม่ปารวตีทรงปั้นโอรสจากผงขมิ้นชโลมพระวรกาย ต่อมาได้เศียรช้างจากพระศิวะ และเป็นใหญ่เหนือหมู่คณะ</p></div>
-      <div class="box"><h3>🪔 ผู้เปิดทางสู่ความสำเร็จ</h3><p>ผู้ศรัทธานิยมบูชาเป็นปฐมก่อนพิธีและงานสำคัญ ด้วยเชื่อว่าทรงเปิดทางและขจัดอุปสรรค</p></div>
-      <div class="box"><h3>🐘 งาศักดิ์สิทธิ์จารมหากาพย์</h3><p>ทรงหักงาของพระองค์เองจารมหาภารตะ เพื่อมิให้สายธารแห่งปัญญาขาดตอน</p></div>
-      <div class="box"><h3>🐭 มุสิกะผู้ส่งคำอธิษฐาน</h3><p>เชื่อกันว่าคำขอที่กระซิบข้างหูหนูจะไปถึงพระองค์ สื่อถึงการกำกับความปรารถนาของตน</p></div>
     </div>
 
-    <h2>ครอบครอง SDH คือถือสัญลักษณ์แห่งศรัทธา</h2>
-    <p>ให้ทุกเหรียญเป็นเครื่องเตือนใจให้เริ่มต้นด้วยสติ มุ่งมั่น เสียสละ ใฝ่รู้ และร่วมสืบสานตำนานไปกับผู้มีศรัทธาในความดี</p>
-    <blockquote>ทุกอุปสรรคคือประตู ปัญญาคือกุญแจ ความเพียรคือแรงผลัก</blockquote>
+    <p class="desc">
+      เมื่อศรัทธาโบราณพบโลกดิจิทัล ชุมชน <strong>Siddhi (SDH)</strong> อัญเชิญเรื่องราวแห่งองค์พระพิฆเนศ
+      เจ้าแห่งปัญญาผู้เปิดประตูสู่ความสำเร็จ มาจุดประกายการเรียนรู้บนระบบนิเวศ Pi Network
+      ถ่ายทอดสู่งานออกแบบเหรียญองค์พระพิฆเนศสีทองอร่าม อักษรโอม (ॐ) และยันตราเรขาคณิตบนพื้นม่วงราตรี
+    </p>
 
-    <h2>ข้อมูลโทเคน (Token Specifications)</h2>
-    <div class="grid">
-      <div class="box"><p>ชื่อเหรียญ (Token Name)</p><div class="value">Siddhi (SDH)</div></div>
-      <div class="box"><p>เครือข่าย (Network)</p><div class="value">Pi Testnet</div></div>
-      <div class="box wide"><p>Issuer Address</p><div class="value">GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF</div></div>
+    <p class="statement">
+      <strong>โอม ศรี คเณศายะ นะมะ</strong> &mdash; ปัญญานำทาง ศรัทธานำใจ เพียรพาสู่ชัย
+      ถือไว้เป็นเครื่องเตือนใจว่า <strong>ทุกอุปสรรคคือประตูสู่ปัญญา</strong>
+    </p>
+
+    <h2>หัวใจสำคัญ 4 ประการของ Siddhi (SDH)</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <strong>กำเนิดแห่งปัญญา</strong>
+        <span>พระแม่ปารวตีทรงปั้นโอรสจากผงขมิ้นชโลมพระวรกาย ผู้ได้เศียรช้างจากพระศิวะและเป็นใหญ่เหนือหมู่คณะ</span>
+      </div>
+      <div class="pillar">
+        <strong>หักงาจารมหาภารตะ</strong>
+        <span>สัญลักษณ์แห่งการเสียสละและความเพียรพยายามเพื่อถ่ายทอดองค์ความรู้ให้คงอยู่</span>
+      </div>
+      <div class="pillar">
+        <strong>หนูมุสิกะ พาหนะคู่ใจ</strong>
+        <span>สื่อถึงความคล่องแคล่ว ความอ่อนน้อม และการสื่อสารที่เชื่อมโยงผู้คนในชุมชนเข้าด้วยกัน</span>
+      </div>
+      <div class="pillar">
+        <strong>ศิลปะผสานเทคโนโลยี Web3</strong>
+        <span>ผสานอักษรโอม (ॐ) ยันตราเรขาคณิต และมาตรฐานบล็อกเชนในโทนทองอร่ามบนพื้นม่วงราตรี</span>
+        <div class="swatch-row">
+          <span class="swatch-item"><i class="swatch" style="background:#D4AF37;"></i>#D4AF37</span>
+          <span class="swatch-item"><i class="swatch" style="background:#2E1042;"></i>#2E1042</span>
+          <span class="swatch-item"><i class="swatch" style="background:#F3E5AB;"></i>#F3E5AB</span>
+        </div>
+      </div>
     </div>
 
+    <h2>การยืนยันตัวตนและโครงสร้างทางเทคนิค</h2>
+    <ul class="goals">
+      <li>ยืนยันโดเมนและสินทรัพย์ตามมาตรฐาน SEP-0001 / Pi Standard ผ่านไฟล์ <code>/.well-known/pi.toml</code></li>
+      <li>โฮสต์หน้าเว็บและโลโก้บนโดเมน <code>siddhi-jet.vercel.app</code> เชื่อมต่อตรงกับบัญชี Issuer บน Pi Testnet</li>
+      <li>แยกเก็บคีย์ส่วนตัว (<code>S...</code>) ไว้ในไฟล์ <code>.env</code> ภายในเครื่องเท่านั้น ไม่เปิดเผยบน GitHub</li>
+    </ul>
+
+    <h2>ข้อมูลเหรียญ</h2>
+    <div class="spec-box">
+      <div class="spec-row">
+        <span class="spec-label">Token Name</span>
+        <span class="spec-val">Siddhi</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Asset Code</span>
+        <span class="spec-val">SDH</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Display Decimals</span>
+        <span class="spec-val">2</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Initial Supply Plan</span>
+        <span class="spec-val">1,000,000 SDH</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Network</span>
+        <span class="spec-val">Pi Testnet (test)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Home Domain</span>
+        <span class="spec-val">siddhi-jet.vercel.app</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Issuer Public Key</span>
+        <span class="spec-val">GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">TOML Verification</span>
+        <span class="spec-val" id="toml-status" style="color: #94A3B8;">/.well-known/pi.toml (กำลังตรวจสอบ...)</span>
+      </div>
+    </div>
+
+    <p class="notice">
+      Pi Testnet     </p>
     <div class="actions">
-      <a class="btn btn-primary" href="/.well-known/pi.toml" target="_blank" rel="noopener">ตรวจสอบไฟล์ pi.toml</a>
-      <a class="btn" href="https://github.com/bangmakhuea-code/SIDDHI" target="_blank" rel="noopener">ดูโค้ดบน GitHub</a>
+      <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
+      <a href="https://blockexplorer.minepi.com/testnet/accounts/GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF" target="_blank" rel="noopener" class="btn btn-outline">Pi Testnet Explorer</a>
     </div>
-
-    <footer class="footer">© 2026 Siddhi (SDH) Community • Pi Testnet </footer>
   </main>
+  <script>
+    (function () {
+      var el = document.getElementById("toml-status");
+      var issuer = "GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF";
+      var domain = "siddhi-jet.vercel.app";
+      fetch("/.well-known/pi.toml", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function (text) {
+          var hasCode = /code\s*=\s*"SDH"/.test(text);
+          var hasIssuer = text.indexOf(issuer) !== -1;
+          var hasDomain = text.indexOf(domain) !== -1;
+          if (hasCode && hasIssuer && hasDomain) {
+            el.style.color = "#4ADE80";
+            el.textContent = "/.well-known/pi.toml (พร้อมใช้งาน — SDH / " + domain + ")";
+          } else {
+            el.style.color = "#FBBF24";
+            el.textContent = "/.well-known/pi.toml (พบไฟล์ แต่ข้อมูล SDH/Issuer/Domain ยังไม่ครบ)";
+          }
+        })
+        .catch(function (err) {
+          el.style.color = "#F87171";
+          el.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้: " + err.message + ")";
+        });
+    })();
+  </script>
 </body>
 </html>
