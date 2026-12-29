@@ -1,186 +1,722 @@
-:root {
-  --coin-size: 320px; /* ปรับขนาดเหรียญได้ที่นี่ */
-  --gold-bright: #ffe680;
-  --gold-main: #d4af37;
-  --gold-deep: #996515;
-  --purple-glow: #7b2cbf;
-  --purple-deep: #240046;
-}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddhi (SDH) Token | Siddhi (SDH) Community</title>
+  <meta name="description" content="เมื่อศรัทธาโบราณพบโลกดิจิทัล ชุมชน Siddhi (SDH) อัญเชิญเรื่องราวแห่งองค์พระพิฆเนศ เจ้าแห่งปัญญาผู้เปิดประตูสู่ความสำเร็จ มาจุดประกายการเรียนรู้บนระบบนิเวศ Pi Network" />
+  <meta property="og:title" content="Siddhi (SDH) Token | Siddhi (SDH) Community" />
+  <meta property="og:description" content="ปัญญานำทาง ศรัทธานำใจ เพียรพาสู่ชัย — โทเคนทดสอบ Siddhi (SDH) บน Pi Testnet" />
+  <meta property="og:url" content="https://siddhi-jet.vercel.app" />
+  <meta property="og:image" content="https://siddhi-jet.vercel.app/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090412;
+      --bg-purple: #220b38;
+      --card-bg: rgba(18, 9, 32, 0.72);
+      --surface-bg: rgba(255, 255, 255, 0.035);
+      --border-glass: rgba(243, 229, 171, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --pi-purple: #2E1042;
+      --purple-glow: #7b2cbf;
+      --pi-gold: #D4AF37;
+      --pi-gold-bright: #FFE680;
+      --pi-gold-light: #F3E5AB;
+      --text-main: #F8FAFC;
+      --text-muted: #A3B1C6;
+      --coin-size: 240px;
+    }
 
-/* พื้นหลังสำหรับโชว์เหรียญ (ปรับแต่งหรือลบออกได้หากนำไปวางในเว็บที่มีพื้นหลังอยู่แล้ว) */
-.sdh-showcase {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 500px;
-  background: radial-gradient(circle at center, #1d0c2e 0%, #09050f 70%);
-  overflow: hidden;
-  padding: 60px 20px;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', sans-serif;
+    }
 
-/* เวทีจัดวางเหรียญและเอฟเฟกต์ทั้งหมด */
-.sdh-coin-stage {
-  position: relative;
-  width: var(--coin-size);
-  height: var(--coin-size);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: sdhFloat 4.5s ease-in-out infinite;
-  cursor: pointer;
-}
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(123, 44, 191, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg-purple) 0%, var(--bg-dark) 45%, #05020a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 56px;
+      line-height: 1.6;
+    }
 
-/* 1. แสงรัศมีออร่าหมุนวนด้านหลัง */
-.sdh-divine-rays {
-  position: absolute;
-  inset: -45%;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(255, 215, 0, 0.25) 15deg,
-    transparent 30deg,
-    rgba(157, 78, 221, 0.25) 45deg,
-    transparent 60deg,
-    rgba(255, 215, 0, 0.25) 75deg,
-    transparent 90deg,
-    rgba(157, 78, 221, 0.25) 105deg,
-    transparent 120deg,
-    rgba(255, 215, 0, 0.25) 135deg,
-    transparent 150deg,
-    rgba(157, 78, 221, 0.25) 165deg,
-    transparent 180deg,
-    rgba(255, 215, 0, 0.25) 195deg,
-    transparent 210deg,
-    rgba(157, 78, 221, 0.25) 225deg,
-    transparent 240deg,
-    rgba(255, 215, 0, 0.25) 255deg,
-    transparent 270deg,
-    rgba(157, 78, 221, 0.25) 285deg,
-    transparent 300deg,
-    rgba(255, 215, 0, 0.25) 315deg,
-    transparent 330deg,
-    rgba(157, 78, 221, 0.25) 345deg,
-    transparent 360deg
-  );
-  filter: blur(12px);
-  animation: sdhRotateSlow 24s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
+    .container {
+      position: relative;
+      max-width: 760px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      padding: 48px 40px 40px;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(123, 44, 191, 0.15),
+        inset 0 1px 0 rgba(255, 230, 128, 0.2);
+      overflow: hidden;
+    }
 
-/* 2. วงแหวนศักดิ์สิทธิ์สีทองหมุนสวนทาง */
-.sdh-sacred-ring {
-  position: absolute;
-  inset: -10%;
-  border-radius: 50%;
-  border: 2px dashed rgba(255, 215, 0, 0.45);
-  box-shadow:
-    0 0 25px rgba(212, 175, 55, 0.35),
-    inset 0 0 25px rgba(123, 44, 191, 0.4);
-  animation: sdhRotateReverse 30s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-}
+    /* เส้นแสงทองด้านบนสุดของการ์ด */
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pi-gold-bright), transparent);
+      opacity: 0.8;
+    }
 
-/* 3. กรอบวงกลมตัวเหรียญ + ออร่าทอง-ม่วง */
-.sdh-coin-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  z-index: 3;
-  border: 3px solid rgba(255, 230, 128, 0.65);
-  box-shadow:
-    0 0 30px rgba(255, 215, 0, 0.55),
-    0 0 65px rgba(123, 44, 191, 0.65),
-    0 20px 50px rgba(0, 0, 0, 0.85);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.5s ease;
-}
+    /* ================= Hero Coin Showcase ================= */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
 
-/* รูปเหรียญ (ซูมเล็กน้อยเพื่อตัดขอบดำรอบนอกของไฟล์ Siddhi.jpg ให้พอดีขอบทอง) */
-.sdh-coin-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.14); /* หากเปลี่ยนเป็นไฟล์ PNG พื้นหลังโปร่งใส ให้ปรับเป็น scale(1) */
-  filter: contrast(1.08) saturate(1.15);
-  display: block;
-}
+    .sdh-coin-stage {
+      position: relative;
+      width: var(--coin-size);
+      height: var(--coin-size);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0 34px;
+      animation: sdhFloat 4.5s ease-in-out infinite;
+      cursor: pointer;
+    }
 
-/* 4. แสงสะท้อนโลหะทองคำพาดผ่านหน้าเหรียญ */
-.sdh-coin-shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 248, 200, 0.12) 38%,
-    rgba(255, 238, 153, 0.55) 50%,
-    rgba(255, 248, 200, 0.12) 62%,
-    transparent 80%
-  );
-  transform: translateX(-150%) skewX(-20deg);
-  animation: sdhShineSweep 4.5s ease-in-out infinite;
-  pointer-events: none;
-}
+    /* รัศมีแสงออร่าหมุนวน */
+    .sdh-divine-rays {
+      position: absolute;
+      inset: -44%;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 215, 0, 0.3) 15deg,
+        transparent 30deg,
+        rgba(157, 78, 221, 0.3) 45deg,
+        transparent 60deg,
+        rgba(255, 215, 0, 0.3) 75deg,
+        transparent 90deg,
+        rgba(157, 78, 221, 0.3) 105deg,
+        transparent 120deg,
+        rgba(255, 215, 0, 0.3) 135deg,
+        transparent 150deg,
+        rgba(157, 78, 221, 0.3) 165deg,
+        transparent 180deg,
+        rgba(255, 215, 0, 0.3) 195deg,
+        transparent 210deg,
+        rgba(157, 78, 221, 0.3) 225deg,
+        transparent 240deg,
+        rgba(255, 215, 0, 0.3) 255deg,
+        transparent 270deg,
+        rgba(157, 78, 221, 0.3) 285deg,
+        transparent 300deg,
+        rgba(255, 215, 0, 0.3) 315deg,
+        transparent 330deg,
+        rgba(157, 78, 221, 0.3) 345deg,
+        transparent 360deg
+      );
+      filter: blur(14px);
+      animation: sdhRotateSlow 24s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-/* เอฟเฟกต์เมื่อนำเมาส์ไปวาง (Hover) */
-.sdh-coin-stage:hover .sdh-coin-wrapper {
-  transform: scale(1.06);
-  box-shadow:
-    0 0 45px rgba(255, 230, 128, 0.85),
-    0 0 95px rgba(157, 78, 221, 0.85),
-    0 25px 60px rgba(0, 0, 0, 0.9);
-}
+    /* วงแหวนศักดิ์สิทธิ์ชั้นนอก */
+    .sdh-sacred-ring {
+      position: absolute;
+      inset: -11%;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 215, 0, 0.45);
+      box-shadow:
+        0 0 25px rgba(212, 175, 55, 0.3),
+        inset 0 0 25px rgba(123, 44, 191, 0.45);
+      animation: sdhRotateReverse 32s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
 
-.sdh-coin-stage:hover .sdh-divine-rays {
-  filter: blur(8px) brightness(1.3);
-}
+    /* วงแหวนเรืองแสงชั้นใน */
+    .sdh-inner-ring {
+      position: absolute;
+      inset: -4%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 230, 128, 0.3);
+      pointer-events: none;
+      z-index: 2;
+    }
 
-/* ================= Animations ================= */
+    /* ตัวเหรียญ */
+    .logo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pi-purple), var(--pi-gold));
+      border: 3px solid rgba(255, 230, 128, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--pi-gold-light);
+      overflow: hidden;
+      z-index: 3;
+      box-shadow:
+        0 0 32px rgba(255, 215, 0, 0.55),
+        0 0 70px rgba(123, 44, 191, 0.65),
+        0 22px 50px rgba(0, 0, 0, 0.85);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.5s ease;
+    }
 
-@keyframes sdhFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.14); /* ซูมตัดขอบดำรอบนอกให้พอดีขอบหยักสีทอง */
+      filter: contrast(1.08) saturate(1.15);
+    }
 
-@keyframes sdhRotateSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+    /* แสงสะท้อนโลหะทองคำพาดผ่านหน้าเหรียญ */
+    .sdh-coin-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 248, 200, 0.14) 38%,
+        rgba(255, 238, 153, 0.58) 50%,
+        rgba(255, 248, 200, 0.14) 62%,
+        transparent 80%
+      );
+      transform: translateX(-150%) skewX(-20deg);
+      animation: sdhShineSweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
 
-@keyframes sdhRotateReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
+    .sdh-coin-stage:hover .logo {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 48px rgba(255, 230, 128, 0.9),
+        0 0 95px rgba(157, 78, 221, 0.85),
+        0 26px 60px rgba(0, 0, 0, 0.9);
+    }
 
-@keyframes sdhShineSweep {
-  0% {
-    transform: translateX(-150%) skewX(-20deg);
-  }
-  35%, 100% {
-    transform: translateX(150%) skewX(-20deg);
-  }
-}
+    .sdh-coin-stage:hover .sdh-divine-rays {
+      filter: blur(8px) brightness(1.3);
+    }
 
-/* รองรับหน้าจอมือถือ */
-@media (max-width: 480px) {
-  :root {
-    --coin-size: 240px;
-  }
-}
+    /* ================= Typography & Dividers ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--pi-gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px #4ADE80;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      background: linear-gradient(180deg, #fff9d6 0%, var(--pi-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(212, 175, 55, 0.35));
+    }
+
+    .org {
+      color: var(--pi-gold-light);
+      font-size: 14.5px;
+      margin-top: 4px;
+      opacity: 0.9;
+      letter-spacing: 0.3px;
+    }
+
+    .sacred-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px 0;
+      color: var(--pi-gold);
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    .sacred-divider::before,
+    .sacred-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--pi-gold-bright);
+      margin: 32px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--pi-gold-bright), var(--pi-gold));
+    }
+
+    .desc {
+      color: #CBD5E1;
+      line-height: 1.8;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .statement {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-left: 3px solid var(--pi-gold);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.02));
+      border-radius: 0 14px 14px 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #F8FAFC;
+    }
+
+    /* ================= Pillars Grid ================= */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .pillar {
+      background: var(--surface-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 16px 18px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .pillar:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      color: var(--pi-gold-light);
+    }
+
+    .pillar span {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #CBD5E1;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* ================= Goals & Specs ================= */
+    ul.goals {
+      list-style: none;
+      background: var(--surface-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 6px 18px;
+    }
+
+    ul.goals li {
+      position: relative;
+      padding: 12px 0 12px 22px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #CBD5E1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    ul.goals li:last-child { border-bottom: none; }
+
+    ul.goals li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 20px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pi-gold);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    code {
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--pi-gold-light);
+      font-size: 13px;
+    }
+
+    .spec-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 8px 20px;
+      margin-bottom: 16px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      gap: 14px;
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+    .spec-label { color: var(--text-muted); flex-shrink: 0; }
+    .spec-val {
+      font-family: monospace;
+      color: #F1F5F9;
+      word-break: break-all;
+      text-align: right;
+    }
+    .spec-val a { color: var(--pi-gold-light); text-decoration: none; }
+    .spec-val a:hover { text-decoration: underline; }
+
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-copy {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--pi-gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .notice {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-glass);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    /* ================= Buttons ================= */
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 190px;
+      text-align: center;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pi-gold), var(--pi-gold-bright));
+      color: #1A0A26;
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-gold);
+      color: var(--pi-gold-light);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--pi-gold-light);
+      outline-offset: 2px;
+    }
+
+    /* ================= Animations ================= */
+    @keyframes sdhFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes sdhRotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes sdhRotateReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes sdhShineSweep {
+      0% { transform: translateX(-150%) skewX(-20deg); }
+      35%, 100% { transform: translateX(150%) skewX(-20deg); }
+    }
+
+    @media (max-width: 600px) {
+      :root { --coin-size: 190px; }
+      .container { padding: 32px 20px 28px; border-radius: 20px; }
+      h1 { font-size: 28px; }
+      .desc { text-align: left; }
+      .pillars { grid-template-columns: 1fr; }
+      .spec-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .spec-val, .copy-wrap { text-align: left; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero-header">
+      <div class="sdh-coin-stage" title="Siddhi (SDH) Token">
+        <div class="sdh-divine-rays"></div>
+        <div class="sdh-sacred-ring"></div>
+        <div class="sdh-inner-ring"></div>
+        <div class="logo">
+          <img src="/logo.jpg" alt="โลโก้เหรียญ Siddhi (SDH)" onerror="this.parentNode.textContent='SDH'">
+          <div class="sdh-coin-shine"></div>
+        </div>
+      </div>
+
+      <span class="badge"><span class="badge-dot"></span>Pi Testnet Asset</span>
+      <h1>Siddhi (SDH)</h1>
+      <p class="org">Siddhi (SDH) Community &bull; Wisdom &bull; Success</p>
+    </header>
+
+    <div class="sacred-divider">ॐ</div>
+
+    <p class="desc">
+      เมื่อศรัทธาโบราณพบโลกดิจิทัล ชุมชน <strong>Siddhi (SDH)</strong> อัญเชิญเรื่องราวแห่งองค์พระพิฆเนศ
+      เจ้าแห่งปัญญาผู้เปิดประตูสู่ความสำเร็จ มาจุดประกายการเรียนรู้บนระบบนิเวศ Pi Network
+      ถ่ายทอดสู่งานออกแบบเหรียญองค์พระพิฆเนศสีทองอร่าม อักษรโอม (ॐ) และยันตราเรขาคณิตบนพื้นม่วงราตรี
+    </p>
+
+    <p class="statement">
+      <strong>โอม ศรี คเณศายะ นะมะ</strong> &mdash; ปัญญานำทาง ศรัทธานำใจ เพียรพาสู่ชัย
+      ถือไว้เป็นเครื่องเตือนใจว่า <strong>ทุกอุปสรรคคือประตูสู่ปัญญา</strong>
+    </p>
+
+    <h2>หัวใจสำคัญ 4 ประการของ Siddhi (SDH)</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <strong>กำเนิดแห่งปัญญา</strong>
+        <span>พระแม่ปารวตีทรงปั้นโอรสจากผงขมิ้นชโลมพระวรกาย ผู้ได้เศียรช้างจากพระศิวะและเป็นใหญ่เหนือหมู่คณะ</span>
+      </div>
+      <div class="pillar">
+        <strong>หักงาจารมหาภารตะ</strong>
+        <span>สัญลักษณ์แห่งการเสียสละและความเพียรพยายามเพื่อถ่ายทอดองค์ความรู้ให้คงอยู่</span>
+      </div>
+      <div class="pillar">
+        <strong>หนูมุสิกะ พาหนะคู่ใจ</strong>
+        <span>สื่อถึงความคล่องแคล่ว ความอ่อนน้อม และการสื่อสารที่เชื่อมโยงผู้คนในชุมชนเข้าด้วยกัน</span>
+      </div>
+      <div class="pillar">
+        <strong>ศิลปะผสานเทคโนโลยี Web3</strong>
+        <span>ผสานอักษรโอม (ॐ) ยันตราเรขาคณิต และมาตรฐานบล็อกเชนในโทนทองอร่ามบนพื้นม่วงราตรี</span>
+        <div class="swatch-row">
+          <span class="swatch-item"><i class="swatch" style="background:#D4AF37;"></i>#D4AF37</span>
+          <span class="swatch-item"><i class="swatch" style="background:#2E1042;"></i>#2E1042</span>
+          <span class="swatch-item"><i class="swatch" style="background:#F3E5AB;"></i>#F3E5AB</span>
+        </div>
+      </div>
+    </div>
+
+    <h2>การยืนยันตัวตนและโครงสร้างทางเทคนิค</h2>
+    <ul class="goals">
+      <li>ยืนยันโดเมนและสินทรัพย์ตามมาตรฐาน SEP-0001 / Pi Standard ผ่านไฟล์ <code>/.well-known/pi.toml</code></li>
+      <li>โฮสต์หน้าเว็บและโลโก้บนโดเมน <code>siddhi-jet.vercel.app</code> เชื่อมต่อตรงกับบัญชี Issuer บน Pi Testnet</li>
+      <li>แยกเก็บคีย์ส่วนตัว (<code>S...</code>) ไว้ในไฟล์ <code>.env</code> ภายในเครื่องเท่านั้น ไม่เปิดเผยบน GitHub</li>
+    </ul>
+
+    <h2>ข้อมูลเหรียญ</h2>
+    <div class="spec-box">
+      <div class="spec-row">
+        <span class="spec-label">Token Name</span>
+        <span class="spec-val">Siddhi</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Asset Code</span>
+        <span class="spec-val">SDH</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Display Decimals</span>
+        <span class="spec-val">2</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Initial Supply Plan</span>
+        <span class="spec-val">1,000,000 SDH</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Network</span>
+        <span class="spec-val">Pi Testnet (test)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Home Domain</span>
+        <span class="spec-val"><a href="https://siddhi-jet.vercel.app" target="_blank" rel="noopener">siddhi-jet.vercel.app</a></span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Issuer Public Key</span>
+        <span class="spec-val copy-wrap">
+          <span id="issuer-key">GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF</span>
+          <button type="button" class="btn-copy" id="copy-issuer-btn">คัดลอก</button>
+        </span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">TOML Verification</span>
+        <span class="spec-val" id="toml-status" style="color: #94A3B8;">/.well-known/pi.toml (กำลังตรวจสอบ...)</span>
+      </div>
+    </div>
+
+    <p class="notice">Pi Testnet &mdash; โทเคนทดสอบเพื่อการเรียนรู้และพัฒนาชุมชนบนระบบนิเวศ Pi Network</p>
+
+    <div class="actions">
+      <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
+      <a href="https://blockexplorer.minepi.com/testnet/accounts/GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF" target="_blank" rel="noopener" class="btn btn-outline">Pi Testnet Explorer</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var el = document.getElementById("toml-status");
+      var issuer = "GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF";
+      var domain = "siddhi-jet.vercel.app";
+
+      // ปุ่มคัดลอก Issuer Public Key
+      var copyBtn = document.getElementById("copy-issuer-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          navigator.clipboard.writeText(issuer).then(function () {
+            copyBtn.textContent = "คัดลอกแล้ว ✓";
+            setTimeout(function () { copyBtn.textContent = "คัดลอก"; }, 2000);
+          });
+        });
+      }
+
+      // ตรวจสอบไฟล์ pi.toml
+      fetch("/.well-known/pi.toml", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function (text) {
+          var hasCode = /code\s*=\s*"SDH"/.test(text);
+          var hasIssuer = text.indexOf(issuer) !== -1;
+          var hasDomain = text.indexOf(domain) !== -1;
+          if (hasCode && hasIssuer && hasDomain) {
+            el.style.color = "#4ADE80";
+            el.textContent = "/.well-known/pi.toml (พร้อมใช้งาน — SDH / " + domain + ")";
+          } else {
+            el.style.color = "#FBBF24";
+            el.textContent = "/.well-known/pi.toml (พบไฟล์ แต่ข้อมูล SDH/Issuer/Domain ยังไม่ครบ)";
+          }
+        })
+        .catch(function (err) {
+          el.style.color = "#F87171";
+          el.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้: " + err.message + ")";
+        });
+    })();
+  </script>
+</body>
+</html>
