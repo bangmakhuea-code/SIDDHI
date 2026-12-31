@@ -11,6 +11,8 @@
   <meta property="og:image" content="https://siddhi-jet.vercel.app/logo.jpg" />
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Pi Network SDK -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg-dark: #090412;
@@ -485,8 +487,24 @@
       border: 1px dashed var(--border-glass);
       border-radius: 10px;
       padding: 12px 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       text-align: center;
+    }
+
+    /* ================= Pi Auth Box ================= */
+    .pi-auth-box {
+      background: rgba(123, 44, 191, 0.12);
+      border: 1px solid rgba(157, 78, 221, 0.35);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .pi-auth-status {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
     }
 
     /* ================= Buttons ================= */
@@ -505,6 +523,8 @@
       font-weight: 600;
       font-size: 14.5px;
       text-decoration: none;
+      cursor: pointer;
+      border: none;
       transition: 0.25s ease;
     }
 
@@ -516,6 +536,19 @@
 
     .btn-primary:hover {
       box-shadow: 0 8px 28px rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-pi {
+      width: 100%;
+      background: linear-gradient(135deg, #5a189a, #7b2cbf);
+      color: #fff;
+      border: 1px solid rgba(255, 230, 128, 0.35);
+      box-shadow: 0 6px 20px rgba(123, 44, 191, 0.35);
+    }
+
+    .btn-pi:hover {
+      box-shadow: 0 8px 26px rgba(157, 78, 221, 0.55);
       transform: translateY(-2px);
     }
 
@@ -671,6 +704,12 @@
 
     <p class="notice">Pi Testnet &mdash; โทเคนทดสอบเพื่อการเรียนรู้และพัฒนาชุมชนบนระบบนิเวศ Pi Network</p>
 
+    <!-- ส่วนเชื่อมต่อ Pi Auth -->
+    <div class="pi-auth-box">
+      <button type="button" class="btn btn-pi" id="pi-login-btn">เชื่อมต่อบัญชีด้วย Pi (Pi Auth)</button>
+      <p class="pi-auth-status" id="pi-auth-status">เปิดผ่าน Pi Browser เพื่อทดสอบการยืนยันตัวตน</p>
+    </div>
+
     <div class="actions">
       <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
       <a href="https://blockexplorer.minepi.com/testnet/accounts/GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF" target="_blank" rel="noopener" class="btn btn-outline">Pi Testnet Explorer</a>
@@ -683,7 +722,7 @@
       var issuer = "GDMKA335GLFOJYXHDIZ4W7WNLKJLAEQJUD5AUVK4UWDW63W6YD2DNPIF";
       var domain = "siddhi-jet.vercel.app";
 
-      // ปุ่มคัดลอก Issuer Public Key
+      // 1. ปุ่มคัดลอก Issuer Public Key
       var copyBtn = document.getElementById("copy-issuer-btn");
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
@@ -694,7 +733,7 @@
         });
       }
 
-      // ตรวจสอบไฟล์ pi.toml
+      // 2. ตรวจสอบไฟล์ pi.toml
       fetch("/.well-known/pi.toml", { cache: "no-store" })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -716,6 +755,47 @@
           el.style.color = "#F87171";
           el.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้: " + err.message + ")";
         });
+
+      // 3. เริ่มต้น Pi SDK และเชื่อมต่อ Pi Auth
+      var piLoginBtn = document.getElementById("pi-login-btn");
+      var piAuthStatus = document.getElementById("pi-auth-status");
+
+      if (typeof window.Pi !== "undefined") {
+        try {
+          window.Pi.init({ version: "2.0", sandbox: true });
+        } catch (e) {
+          console.error("Pi.init error:", e);
+        }
+      }
+
+      if (piLoginBtn) {
+        piLoginBtn.addEventListener("click", async function () {
+          if (typeof window.Pi === "undefined") {
+            piAuthStatus.style.color = "#F87171";
+            piAuthStatus.textContent = "ไม่พบ Pi SDK กรุณาเปิดหน้าเว็บนี้ผ่านแอป Pi Browser";
+            return;
+          }
+
+          piAuthStatus.style.color = "#FBBF24";
+          piAuthStatus.textContent = "กำลังเชื่อมต่อกับ Pi Network...";
+
+          try {
+            var scopes = ["username", "payments"];
+            function onIncompletePaymentFound(payment) {
+              console.log("พบรายการชำระเงินที่ยังไม่เสร็จสมบูรณ์:", payment);
+            }
+
+            var auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+            piAuthStatus.style.color = "#4ADE80";
+            piAuthStatus.textContent = "ยืนยันตัวตนสำเร็จ! ยินดีต้อนรับคุณ @" + auth.user.username;
+            piLoginBtn.textContent = "เชื่อมต่อแล้ว (@" + auth.user.username + ")";
+          } catch (error) {
+            console.error("Pi Auth Error:", error);
+            piAuthStatus.style.color = "#F87171";
+            piAuthStatus.textContent = "เชื่อมต่อไม่สำเร็จ กรุณาเปิดผ่าน Pi Browser และลองใหม่อีกครั้ง";
+          }
+        });
+      }
     })();
   </script>
 </body>
